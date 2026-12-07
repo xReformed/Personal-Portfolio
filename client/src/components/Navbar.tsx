@@ -39,8 +39,8 @@ const Navbar = ({ className = "" }: { className?: string }) => {
     <header
       className={`relative z-30 flex items-center justify-between px-5 py-5 sm:px-8 lg:px-12 lg:py-8 ${className}`}
     >
-      <Link to="/" className="site-logo" aria-label="Meinard, home">
-        meinard<span aria-hidden="true">.</span>
+      <Link to="/" className="site-logo" aria-label="Lunaria, home">
+        lunaria<span aria-hidden="true">.</span>
       </Link>
 
       <nav aria-label="Primary" className="hidden md:block">
