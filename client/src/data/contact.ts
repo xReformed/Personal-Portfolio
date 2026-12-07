@@ -1,7 +1,15 @@
-export const email = "hello@example.com";
+export const email = "limlengcomeinard@gmail.com";
 
 export const channels = [
   { label: "Email", value: email, href: `mailto:${email}` },
-  { label: "GitHub", value: "github.com/meinard", href: "https://github.com" },
-  { label: "LinkedIn", value: "/in/meinard", href: "https://linkedin.com" },
+  {
+    label: "GitHub",
+    value: "github.com/xReformed",
+    href: "https://github.com/xReformed",
+  },
+  {
+    label: "LinkedIn",
+    value: "/in/meinard-legashki-limlengco",
+    href: "https://www.linkedin.com/in/meinard-legashki-limlengco-904157328/",
+  },
 ];

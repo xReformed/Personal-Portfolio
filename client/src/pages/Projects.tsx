@@ -1,5 +1,5 @@
 import PageHeader from "../components/PageHeader";
-import ProjectArt from "../components/ProjectArt";
+import ProjectMedia from "../components/ProjectMedia";
 import ArrowIcon from "../components/ArrowIcon";
 import CtaBand from "../components/CtaBand";
 import { projects, statusLabels } from "../data/projects";
@@ -14,9 +14,9 @@ const Projects = () => (
 
     <ul className="work-grid">
       {projects.map((project, i) => (
-        <li key={project.name} className="work-card">
+        <li key={project.id} className="work-card">
           <div className="work-card-art">
-            <ProjectArt accent={project.accent} className="absolute inset-0" />
+            <ProjectMedia project={project} className="absolute inset-0" />
             <span className="work-card-index">
               {String(i + 1).padStart(2, "0")}
             </span>
@@ -37,7 +37,12 @@ const Projects = () => (
               ))}
             </ul>
             {project.link && (
-              <a href={project.link} className="text-link">
+              <a
+                href={project.link}
+                className="text-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 View project
                 <ArrowIcon direction="up-right" size={15} />
               </a>

@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
-import ProjectArt from "../components/ProjectArt";
+import ProjectMedia from "../components/ProjectMedia";
 import ArrowIcon from "../components/ArrowIcon";
 import { projects } from "../data/projects";
 
@@ -64,8 +64,9 @@ const FeaturedCarousel = () => {
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${featured.length}`}
             >
-              <ProjectArt
-                accent={project.accent}
+              <ProjectMedia
+                project={project}
+                playing={active}
                 className="absolute inset-0"
               />
               <Link
@@ -90,38 +91,40 @@ const FeaturedCarousel = () => {
         })}
       </div>
 
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-1.5">
-          {featured.map((project, i) => (
+      {featured.length > 1 && (
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-1.5">
+            {featured.map((project, i) => (
+              <button
+                key={project.name}
+                type="button"
+                className="home-dot"
+                aria-label={`Show ${project.name}`}
+                aria-current={i === index}
+                onClick={() => setIndex(i)}
+              />
+            ))}
+          </div>
+          <div className="flex items-center gap-2">
             <button
-              key={project.name}
               type="button"
-              className="home-dot"
-              aria-label={`Show ${project.name}`}
-              aria-current={i === index}
-              onClick={() => setIndex(i)}
-            />
-          ))}
+              className="home-arrow"
+              aria-label="Previous project"
+              onClick={() => go(-1)}
+            >
+              <ArrowIcon direction="left" />
+            </button>
+            <button
+              type="button"
+              className="home-arrow"
+              aria-label="Next project"
+              onClick={() => go(1)}
+            >
+              <ArrowIcon direction="right" />
+            </button>
+          </div>
         </div>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            className="home-arrow"
-            aria-label="Previous project"
-            onClick={() => go(-1)}
-          >
-            <ArrowIcon direction="left" />
-          </button>
-          <button
-            type="button"
-            className="home-arrow"
-            aria-label="Next project"
-            onClick={() => go(1)}
-          >
-            <ArrowIcon direction="right" />
-          </button>
-        </div>
-      </div>
+      )}
     </section>
   );
 };
