@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import PageHeader from "../components/PageHeader";
 import CtaBand from "../components/CtaBand";
+import { experience } from "../data/experience";
 
 const strengths = [
   {
@@ -83,9 +84,46 @@ const About = () => (
       </div>
     </section>
 
+    <section className="page-section" aria-labelledby="about-experience">
+      <h2 id="about-experience" className="section-label">
+        <span>02</span>Experience
+      </h2>
+      <ol>
+        {experience.map((job) => (
+          <li key={`${job.company}-${job.start}`} className="job">
+            <p className="job-period">
+              {job.start} —{" "}
+              {job.end ?? <span className="job-present">Present</span>}
+            </p>
+            <div className="flex flex-col items-start gap-3">
+              <div>
+                <h3 className="job-role">{job.role}</h3>
+                <p className="job-company">
+                  {job.company}
+                  <span> · {job.location}</span>
+                </p>
+              </div>
+              <ul className="job-highlights">
+                {job.highlights.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+              <ul className="flex flex-wrap gap-2" aria-label="Tech stack">
+                {job.tech.map((t) => (
+                  <li key={t} className="tag">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
     <section className="page-section" aria-labelledby="about-strengths">
       <h2 id="about-strengths" className="section-label">
-        <span>02</span>Strengths
+        <span>03</span>Strengths
       </h2>
       <ul className="grid gap-x-12 gap-y-9 sm:grid-cols-2">
         {strengths.map((s, i) => (
@@ -122,7 +160,7 @@ const About = () => (
 
     <section className="page-section" aria-labelledby="about-toolkit">
       <h2 id="about-toolkit" className="section-label">
-        <span>03</span>Toolkit
+        <span>04</span>Toolkit
       </h2>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {toolkit.map((tool) => (

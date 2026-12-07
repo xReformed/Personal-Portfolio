@@ -880,6 +880,80 @@
     background: var(--color-mint);
   }
 
+  .job {
+    display: grid;
+    gap: 0.9rem 2.5rem;
+    padding-block: 2rem;
+  }
+
+  .job:first-child {
+    padding-top: 0;
+  }
+
+  .job:last-child {
+    padding-bottom: 0;
+  }
+
+  .job + .job {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .job-period {
+    padding-top: 0.45rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted);
+  }
+
+  .job-present {
+    color: var(--color-mint);
+  }
+
+  .job-role {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .job-company {
+    margin-top: 0.4rem;
+    font-weight: 500;
+  }
+
+  .job-company span {
+    font-weight: 400;
+    color: var(--color-muted);
+  }
+
+  .job-highlights {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 36rem;
+    line-height: 1.65;
+    color: var(--color-muted);
+  }
+
+  .job-highlights li {
+    position: relative;
+    padding-left: 1.25rem;
+  }
+
+  /* Short mint dash, centred on the first line */
+  .job-highlights li::before {
+    content: "";
+    position: absolute;
+    top: 0.8em;
+    left: 0;
+    width: 0.55rem;
+    height: 1px;
+    background: var(--color-mint);
+  }
+
   /* ========================================
      WORK
      ======================================== */
@@ -1123,6 +1197,11 @@
     /* Offset the second column for an editorial rhythm */
     .work-grid > li:nth-child(even) {
       margin-top: 6rem;
+    }
+
+    /* Dates in their own column beside the role */
+    .job {
+      grid-template-columns: 11rem 1fr;
     }
   }
 
