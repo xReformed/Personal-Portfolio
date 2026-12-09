@@ -1,4 +1,17 @@
-import type { CSSProperties } from "react";
+import type { IconType } from "react-icons";
+import {
+  SiCss,
+  SiDocker,
+  SiDotnet,
+  SiExpress,
+  SiGit,
+  SiMongodb,
+  SiNodedotjs,
+  SiPrisma,
+  SiReact,
+  SiTypescript,
+} from "react-icons/si";
+import { VscAzure } from "react-icons/vsc";
 import PageHeader from "../components/PageHeader";
 import CtaBand from "../components/CtaBand";
 import { experience } from "../data/experience";
@@ -7,56 +20,46 @@ const strengths = [
   {
     title: "Backend Development",
     description: "Building robust APIs and server infrastructure",
-    value: 8,
   },
   {
     title: "UI/UX Design",
     description: "Keen eye for detail, layout, and user experience",
-    value: 9,
   },
   {
     title: "Problem Solving",
     description: "Can debug for hours without losing focus",
-    value: 7,
   },
   {
     title: "Communication",
     description: "Translating tech concepts for any audience",
-    value: 8,
   },
   {
     title: "Frontend Development",
     description: "React, TypeScript, modern web technologies",
-    value: 9,
   },
   {
     title: "Adaptability",
     description: "Quick to learn new frameworks and languages",
-    value: 8,
   },
   {
     title: "Creativity",
     description: "Finding elegant solutions to complex problems",
-    value: 7,
   },
 ];
 
-const toolkit = [
-  { name: "React", level: 3 },
-  { name: "Node.js", level: 3 },
-  { name: "Express", level: 3 },
-  { name: "MongoDB", level: 3 },
-  { name: "Prisma", level: 3 },
-  { name: "TypeScript", level: 3 },
-  { name: "Git", level: 2 },
-  { name: "CSS", level: 2 },
+const toolkit: { name: string; Icon: IconType }[] = [
+  { name: "React", Icon: SiReact },
+  { name: "Node.js", Icon: SiNodedotjs },
+  { name: "Express", Icon: SiExpress },
+  { name: "MongoDB", Icon: SiMongodb },
+  { name: "Prisma", Icon: SiPrisma },
+  { name: "TypeScript", Icon: SiTypescript },
+  { name: ".NET", Icon: SiDotnet },
+  { name: "Docker", Icon: SiDocker },
+  { name: "Azure", Icon: VscAzure },
+  { name: "Git", Icon: SiGit },
+  { name: "CSS", Icon: SiCss },
 ];
-
-const levelLabels: Record<number, string> = {
-  1: "Familiar",
-  2: "Proficient",
-  3: "Advanced",
-};
 
 const About = () => (
   <>
@@ -126,33 +129,10 @@ const About = () => (
         <span>03</span>Strengths
       </h2>
       <ul className="grid gap-x-12 gap-y-9 sm:grid-cols-2">
-        {strengths.map((s, i) => (
+        {strengths.map((s) => (
           <li key={s.title} className="strength">
-            <div className="flex items-baseline justify-between gap-4">
-              <h3 className="strength-title">{s.title}</h3>
-              <span className="strength-score">
-                {s.value}
-                <span>/10</span>
-              </span>
-            </div>
+            <h3 className="strength-title">{s.title}</h3>
             <p className="strength-description">{s.description}</p>
-            <div
-              className="meter"
-              role="meter"
-              aria-valuenow={s.value}
-              aria-valuemin={0}
-              aria-valuemax={10}
-              aria-label={`${s.title}: ${s.value} out of 10`}
-            >
-              <span
-                style={
-                  {
-                    width: `${s.value * 10}%`,
-                    "--i": i,
-                  } as CSSProperties
-                }
-              />
-            </div>
           </li>
         ))}
       </ul>
@@ -163,17 +143,10 @@ const About = () => (
         <span>04</span>Toolkit
       </h2>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-        {toolkit.map((tool) => (
-          <li key={tool.name} className="tool">
-            <span className="tool-name">{tool.name}</span>
-            <span className="tool-level">
-              <span className="tool-dots" aria-hidden="true">
-                {[1, 2, 3].map((n) => (
-                  <span key={n} data-filled={n <= tool.level} />
-                ))}
-              </span>
-              {levelLabels[tool.level]}
-            </span>
+        {toolkit.map(({ name, Icon }) => (
+          <li key={name} className="tool">
+            <Icon className="tool-icon" aria-hidden="true" />
+            <span className="tool-name">{name}</span>
           </li>
         ))}
       </ul>
