@@ -36,16 +36,21 @@ const Projects = () => (
                 </li>
               ))}
             </ul>
-            {project.link && (
-              <a
-                href={project.link}
-                className="text-link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View project
-                <ArrowIcon direction="up-right" size={15} />
-              </a>
+            {project.links && project.links.length > 0 && (
+              <div className="flex flex-wrap gap-x-6 gap-y-2">
+                {project.links.map((link) => (
+                  <a
+                    key={link.url}
+                    href={link.url}
+                    className="text-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {link.label}
+                    <ArrowIcon direction="up-right" size={15} />
+                  </a>
+                ))}
+              </div>
             )}
           </div>
         </li>
